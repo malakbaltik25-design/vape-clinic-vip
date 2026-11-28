@@ -1,0 +1,46 @@
+{% extends 'admin/base.html' %}
+{% block title %}طلبات الصيانة – Vape Clinic VIP{% endblock %}
+{% block content %}
+<div class="main-header"><h1>طلبات الصيانة</h1></div>
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>العميل</th><th>واتساب</th><th>الماركة</th><th>الموديل</th><th>المشكلة</th><th>الصور</th><th>الحالة</th><th>{{ t('date') }}</th><th>{{ t('admin_actions') }}</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.customer_name }}</td>
+            <td><a class="wa-link" href="{{ wa_link(o.whatsapp, t('whatsapp_contact')) }}" target="_blank" rel="noopener">{{ o.whatsapp }}</a></td>
+            <td>{{ o.device_brand or '' }}</td>
+            <td>{{ o.device_model or '' }}</td>
+            <td>{{ o.issue_label('ar') or '' }}</td>
+            <td>
+              {% for ph in o.photos_list() %}<img src="{{ img_url(ph) }}" alt="" style="width:42px;height:42px;object-fit:cover;border-radius:6px;margin:2px;border:1px solid var(--a-line)" onerror="this.style.display='none'">{% endfor %}
+            </td>
+            <td><span class="badge-sm">{{ o.status }}</span></td>
+            <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') if o.created_at else '' }}</td>
+            <td>
+              <form method="post" action="/admin/maintenance/{{ o.id }}/status" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <select class="form-input" name="status" onchange="this.form.submit()" style="padding:4px 8px;font-size:12px">
+                  <option value="new"{% if o.status=='new' %} selected{% endif %}>new</option>
+                  <option value="read"{% if o.status=='read' %} selected{% endif %}>read</option>
+                  <option value="resolved"{% if o.status=='resolved' %} selected{% endif %}>resolved</option>
+                </select>
+              </form>
+              <form method="post" action="/admin/maintenance/{{ o.id }}/delete" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-danger" data-confirm>{{ t('admin_delete') }}</button>
+              </form>
+            </td>
+          </tr>
+          <tr><td colspan="10" class="form-text">{{ o.problem_description or '' }}</td></tr>
+        {% else %}
+          <tr><td colspan="10" class="empty">{{ t('dashboard_empty') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

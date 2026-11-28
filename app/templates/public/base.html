@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ settings.get('site_title','') }} — premium vape devices, accessories and custom requests.">
+  <title>{% block title %}{{ settings.get('site_title','') }}{% endblock %}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main>{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+  {% include "partials/whatsapp.html" %}
+  <script src="/js/app.js"></script>
+</body>
+</html>

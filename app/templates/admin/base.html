@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('admin_dashboard') }} – {{ t('site_tagline') }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  {% include 'flash.html' %}
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-admin">
+        <img src="/static/assets/logo.jpg" alt="{{ site_name }}">
+        <span>{{ site_name }}</span>
+      </div>
+      <nav class="nav-menu">
+        <a class="nav-item{% if request.path == '/admin' %} active{% endif %}" href="/admin">
+          <span class="label-text">{{ t('admin_dashboard') }}</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/products') %} active{% endif %}" href="/admin/products">
+          <span class="label-text">{{ t('admin_products') }}</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/categories') %} active{% endif %}" href="/admin/categories">
+          <span class="label-text">{{ t('admin_categories') }}</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/branches') %} active{% endif %}" href="/admin/branches">
+          <span class="label-text">{{ t('admin_branches') }}</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/maintenance') %} active{% endif %}" href="/admin/maintenance">
+          <span class="label-text">طلبات الصيانة</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/custom-orders') %} active{% endif %}" href="/admin/custom-orders">
+          <span class="label-text">{{ t('admin_custom_orders') }}</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/settings') %} active{% endif %}" href="/admin/settings">
+          <span class="label-text">{{ t('admin_settings') }}</span>
+        </a>
+        <a class="nav-item{% if request.path.startswith('/admin/admins') %} active{% endif %}" href="/admin/admins">
+          <span class="label-text">{{ t('admin_users') }}</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <img src="/static/assets/logo.jpg" alt="logo">
+        <span>{{ current_user.username if current_user.is_authenticated else '' }}</span>
+        <a class="btn btn-sm btn-danger" style="margin-inline-start:auto" href="/admin/logout">{{ t('admin_logout') }}</a>
+      </div>
+    </aside>
+    <main class="main-area">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

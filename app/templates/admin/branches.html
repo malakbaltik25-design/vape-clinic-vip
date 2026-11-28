@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_branches') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header"><h1>{{ t('admin_branches') }}</h1><a class="btn btn-primary" href="/admin/branches/new">{{ t('admin_new') }}</a></div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>{{ t('admin_name') }}</th><th>{{ t('admin_address') }}</th><th>{{ t('admin_phone') }}</th><th>{{ t('admin_whatsapp') }}</th><th>{{ t('admin_actions') }}</th></tr></thead>
+      <tbody>
+        {% for b in branches %}
+          <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.name }}</td>
+            <td>{{ b.address }}</td>
+            <td>{{ b.phone or '' }}</td>
+            <td>{{ b.whatsapp or '' }}</td>
+            <td><a class="btn btn-sm" href="/admin/branches/{{ b.id }}/edit">{{ t('admin_edit') }}</a>
+                <form method="post" action="/admin/branches/{{ b.id }}/delete" style="display:inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-danger" data-confirm>{{ t('admin_delete') }}</button>
+                </form></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

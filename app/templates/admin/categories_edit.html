@@ -1,0 +1,20 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_categories') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header"><h1>{{ t('admin_categories') }} / {{ t('admin_edit') }}</h1></div>
+<div class="card">
+  <form method="post" action="/admin/categories/{{ cat.id }}/edit">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="field"><label>{{ t('admin_name') }}</label><input class="form-input" name="name" value="{{ cat.name }}"></div>
+      <div class="field"><label>Slug</label><input class="form-input" name="slug" value="{{ cat.slug }}"></div>
+      <div class="field"><label>{{ t('admin_description') }}</label><input class="form-input" name="description" value="{{ cat.description or '' }}"></div>
+      <div class="field"><label>Icon</label><input class="form-input" name="icon" value="{{ cat.icon or '' }}"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{{ t('admin_save') }}</button>
+      <a class="btn" href="/admin/categories">{{ t('admin_cancel') }}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

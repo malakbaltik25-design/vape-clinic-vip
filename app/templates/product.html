@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} – {{ t('site_tagline') }}{% endblock %}
+{% block description %}{{ product.description[:200] }}{% endblock %}
+
+{% block content %}
+<section class="section s-product-detail">
+  <div class="wrap">
+    <div class="product-detail-grid">
+      <div class="gallery" data-gallery>
+        {% set fallback = '/static/assets/placeholder.png' %}
+        <div class="gallery-main">
+          {% if images %}
+            {% set first = images[0].file_path %}
+            <img id="main-img" class="main-img" src="{{ img_url(first) }}" alt="{{ product.name }}" width="600" height="600"
+                 loading="eager" decoding="async" onerror="this.onerror=null;this.src='{{ fallback }}'" data-fallback="{{ fallback }}">
+          {% else %}
+            <img id="main-img" class="main-img" src="{{ fallback }}" alt="{{ product.name }}" width="600" height="600" loading="eager" decoding="async">
+          {% endif %}
+        </div>
+        {% if images %}
+          <div class="gallery-thumbs" role="list" aria-label="{{ t('product_images') }}">
+            {% for img in images %}
+              <button class="thumb{% if loop.first %} active{% endif %}" type="button" role="listitem"
+                      data-src="{{ img_url(img.file_path) }}" data-alt="{{ img.alt_text or product.name }}"
+                      aria-label="{{ t('product_images') }} {{ loop.index }}">
+                <img src="{{ img_url(img.file_path) }}" alt="{{ img.alt_text or product.name }}" width="72" height="72"
+                     loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ fallback }}'">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-info">
+        <p class="section-sub">{{ t('product_details') }}</p>
+        <h1 class="prod-name">{{ product.name }}</h1>
+        {% if product.brand %}<p class="prod-brand">{{ t('product_brand') }}: {{ product.brand }}</p>{% endif %}
+        <div class="prod-meta">
+          <span class="price prod-price">{{ product.price_str }}</span>
+          <span class="badge badge-{{ product.condition }}">{{ t('condition_new') if product.condition == 'new' else t('condition_used') }}</span>
+          <span class="badge badge-{{ product.availability_status }}">{{ t('availability_' + product.availability_status) if product.availability_status in ['in_stock','out_of_stock','pre_order','sold'] else product.availability_status }}</span>
+          {% if product.sku %}<span class="prod-ref">ID: {{ product.sku }}</span>{% endif %}
+          {% if product.category %}<span class="prod-cat">{{ product.category.name }}</span>{% endif %}
+        </div>
+        <a class="btn btn-primary wa-btn-big" href="{{ wa_contact(product.whatsapp_message or product_inquiry_message(product)) }}" target="_blank" rel="noopener">
+          {{ t('product_ask') }}
+        </a>
+        {% if product.available_note %}<p class="prod-note">{{ t('product_note') }}: {{ product.available_note }}</p>{% endif %}
+        {% if product.description %}<p class="prod-desc">{{ product.description }}</p>{% endif %}
+      </div>
+    </div>
+
+    {% if related %}
+      <div class="section-head"><h2 class="section-h2">{{ t('nav_products') }}</h2></div>
+      <div class="grid">
+        {% import 'macros.html' as m %}
+        {% for p in related %}{{ m.product_card(p) }}{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

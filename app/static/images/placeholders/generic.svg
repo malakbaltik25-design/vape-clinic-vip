@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Placeholder image">
+  <rect width="400" height="300" fill="#14171c"/>
+  <rect x="10" y="10" width="380" height="280" rx="6" fill="none" stroke="#262d38" stroke-width="2"/>
+  <path d="M20 20 L200 110 L380 20" stroke="#d8b041" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="120" cy="150" r="30" fill="none" stroke="#262d38" stroke-width="2"/>
+  <circle cx="120" cy="150" r="16" fill="#d8b041"/>
+  <text x="200" y="240" text-anchor="middle" fill="#4a4232" font-size="16" font-family="sans-serif">No image available</text>
+</svg>

@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_branches') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header"><h1>{{ t('admin_new') if action == 'new' else t('admin_edit') }} {{ t('admin_branches') }}</h1></div>
+<div class="card">
+  <form method="post" action="{{ url_for('admin.branch_new_submit') if action == 'new' else url_for('admin.branch_edit_submit', branch_id=branch.id) }}"
+        enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="field"><label>{{ t('admin_name') }}</label><input class="form-input" name="name"
+        value="{{ branch.name if branch else '' }}" required></div>
+      <div class="field"><label>{{ t('admin_address') }}</label><textarea class="form-input" name="address" rows="3"
+        required>{{ branch.address if branch else '' }}</textarea></div>
+      <div class="field"><label>{{ t('admin_map_link') }}</label><input class="form-input" name="map_link"
+        value="{{ branch.map_link if branch and branch.map_link else '' }}"></div>
+      <div class="field"><label>{{ t('admin_phone') }}</label><input class="form-input" name="phone"
+        value="{{ branch.phone if branch and branch.phone else '' }}"></div>
+      <div class="field"><label>{{ t('admin_whatsapp') }}</label><input class="form-input" name="whatsapp"
+        value="{{ branch.whatsapp if branch and branch.whatsapp else '' }}"></div>
+      <div class="field"><label>{{ t('admin_hours') }}</label><textarea class="form-input" name="hours" rows="2"
+        placeholder="مثال: 9 صباحاً – 8 مساءً">{{ branch.hours if branch and branch.hours else '' }}</textarea></div>
+      <div class="field span2"><label>{{ t('admin_services') }}</label><textarea class="form-input" name="services" rows="3"
+        placeholder="مثال: صيانة الأجهزة، بيع أجهزة جديدة">{{ branch.services if branch and branch.services else '' }}</textarea></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{{ t('admin_save') }}</button>
+      <a class="btn" href="/admin/branches">{{ t('admin_cancel') }}</a></div>
+  </form>
+</div>
+{% endblock %}

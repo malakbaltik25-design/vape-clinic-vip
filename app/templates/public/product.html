@@ -1,0 +1,77 @@
+{% extends "public/base.html" %}
+{% block title %}{{ product.name }} — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="product-page">
+      <div class="product-media">
+        <div class="product-media__main">
+          {% set main_img = product.images[0] if product.images else '/images/placeholders/generic.svg' %}
+          <img src="{{ main_img }}" alt="{{ product.name }}">
+        </div>
+        {% if product.images %}
+          <div class="product-media__thumbs">
+            {% for img in product.images[1:5] %}
+              <img src="{{ img }}" alt="{{ product.name }}">
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-info">
+        <div class="product-info__top">
+          <h1 class="product-info__title">{{ product.name }}</h1>
+          <div class="product-info__price">{{ product.price }} {{ product.currency or settings.get('currency','') }}</div>
+        </div>
+
+        <div class="product-info__meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <span class="badge">{{ product.condition }}</span>
+          <span class="badge">{{ product.category_name }}</span>
+          <span class="badge" style="color:var(--fg);border-color:transparent;background:var(--bg-3)">{{ product.availability }}</span>
+          <span class="badge" style="color:var(--fg);border-color:transparent;background:var(--bg-3)">Product #{{ product.id }}</span>
+        </div>
+
+        <div class="product-info__desc">{{ product.description or "No description available." }}</div>
+
+        {% if product.specs %}
+          <div class="specs">
+            <h3 style="font-size:18px;margin-bottom:4px">Specifications</h3>
+            {% for s in product.specs %}
+              <div class="specs__row"><span>{{ s.label }}</span><span>{{ s.value }}</span></div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if product.notes %}
+          <p class="product-info__desc" style="margin-top:8px">{{ product.notes }}</p>
+        {% endif %}
+
+        <div class="product-info__actions">
+          <a class="wa-link wa-btn" href="{{ product.wa_url }}" target="_blank" rel="noopener">
+            Ask About This Product
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% if similar %}
+      <div style="margin-top:48px">
+        <h3 style="font-size:20px;margin-bottom:16px">Similar products</h3>
+        <div class="similar-grid">
+          {% for p in similar %}
+            <a class="similar-card" href="/products/{{ p.slug }}">
+              <img src="{{ p.images[0] if p.images else '/images/placeholders/generic.svg' }}" alt="{{ p.name }}">
+              <div class="similar-card__body">
+                <span class="badge">{{ p.condition }}</span>
+                <strong>{{ p.name }}</strong>
+                <span>{{ p.price }} {{ p.currency }}</span>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

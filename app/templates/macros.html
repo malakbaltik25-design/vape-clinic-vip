@@ -1,0 +1,35 @@
+{% macro product_card(p) %}
+  {% set imgs = p.images.all() %}
+  {% set img_src = imgs[0].file_path if imgs else '' %}
+  <article class="product-card" data-id="{{ p.id }}">
+    {% if p.featured %}<span class="badge badge-featured">{{ t('featured') }}</span>{% endif %}
+    <a class="card-img-link" href="/products/{{ p.slug }}" aria-label="{{ p.name }}">
+      {% if img_src %}
+        <img class="card-img" src="{{ img_url(img_src) }}" alt="{{ p.name }}" width="400" height="400"
+             loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/assets/placeholder.png'">
+      {% else %}
+        <img class="card-img" src="/static/assets/placeholder.png" alt="{{ p.name }}" width="400" height="400" loading="lazy" decoding="async">
+      {% endif %}
+    </a>
+    <div class="card-body">
+      <h3 class="card-title"><a href="/products/{{ p.slug }}">{{ p.name }}</a></h3>
+      <div class="card-meta">
+        <span class="price">{{ p.price_str }}</span>
+        {% if p.brand %}<span class="brand">{{ p.brand }}</span>{% endif %}
+        <span class="badge badge-{{ p.condition }}">{{ t('condition_new') if p.condition == 'new' else t('condition_used') }}</span>
+        <span class="badge badge-{{ p.availability_status }}">{{ t('availability_' + p.availability_status) if p.availability_status in ['in_stock','out_of_stock','pre_order','sold'] else p.availability_status }}</span>
+      </div>
+      {% if p.description %}<p class="card-desc">{{ p.description[:110] }}{% if p.description|length > 110 %}…{% endif %}</p>{% endif %}
+      <div class="card-actions">
+        <a class="wa-link" href="{{ wa_contact(p.whatsapp_message or product_inquiry_message(p)) }}" target="_blank" rel="noopener">{{ t('product_ask') }}</a>
+        <a class="card-link" href="/products/{{ p.slug }}">{{ t('product_details') }}</a>
+      </div>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro product_grid(products) %}
+  <div class="grid">
+    {% for p in products %}{{ product_card(p) }}{% endfor %}
+  </div>
+{% endmacro %}

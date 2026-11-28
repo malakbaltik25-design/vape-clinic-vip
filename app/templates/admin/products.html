@@ -1,0 +1,50 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_products') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header">
+  <h1>{{ t('admin_products') }}</h1>
+  <a class="btn btn-primary" href="/admin/products/new">{{ t('admin_new') }}</a>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <form method="get" action="/admin/products">
+      <input class="form-input" type="search" name="search" value="{{ search }}" placeholder="{{ t('admin_name') }}">
+      <select class="form-input" name="category_id">
+        <option value="">{{ t('admin_categories') }}</option>
+        {% for c in categories %}<option value="{{ c.id }}"{% if category_id == c.id|string %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-primary" type="submit">{{ t('search') }}</button>
+    </form>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>{{ t('admin_name') }}</th><th>{{ t('product_price') }}</th><th>{{ t('admin_condition') }}</th><th>{{ t('admin_availability') }}</th><th>{{ t('admin_actions') }}</th></tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td><a href="/admin/products/{{ p.id }}/edit">{{ p.name }}</a>{% if p.sku %}<div class="form-text">{{ t('product_name') }} ID: {{ p.sku }}</div>{% endif %}</td>
+            <td>{{ p.price_str }}</td>
+            <td><span class="badge-sm">{{ p.condition }}</span></td>
+            <td><span class="badge-sm">{{ p.availability_status }}</span></td>
+            <td>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <a class="btn btn-sm" href="/admin/products/{{ p.id }}/edit">{{ t('admin_edit') }}</a>
+                <form method="post" action="/admin/products/{{ p.id }}/delete" style="display:inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-danger" data-confirm>{{ t('admin_delete') }}</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="empty">{{ t('dashboard_empty') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

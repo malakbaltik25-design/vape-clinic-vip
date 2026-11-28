@@ -1,0 +1,26 @@
+{% extends "public/base.html" %}
+{% block title %}Custom orders — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Custom orders</div>
+      <h2>Custom devices &amp; requests</h2>
+      <p>Want a device that isn't in our catalog? Describe what you need and we'll get back to you via WhatsApp.</p>
+    </div>
+
+    <div class="form-card">
+      <h3 class="form-card__title">Request a custom product</h3>
+      <form id="custom-order-form" method="post" enctype="multipart/form-data">
+        <label>Product type (e.g. Box mod, pod) <input name="product_type" placeholder="Product type"></label>
+        <label>Brand or model (optional) <input name="brand" placeholder="Brand or model (optional)"></label>
+        <label>Describe what you need <textarea name="description" rows="4" placeholder="Any specifics — coil, wattage, materials..."></textarea></label>
+        <label>Reference image (optional) <input name="image" type="file" accept="image/*"></label>
+        <button class="btn btn--primary" type="submit">Send WhatsApp request</button>
+        <span id="custom-order-status" style="font-size:14px;color:var(--accent)"></span>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_products') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header">
+  <h1>{{ t('admin_products') }} {% if action == 'edit' %}#{{ product.id }}{% endif %}</h1>
+</div>
+
+<form method="post" action="{{ url_for('admin.product_new_submit') if action == 'new' else url_for('admin.product_edit_submit', product_id=product.id) }}"
+      enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-grid">
+    <div class="field"><label>{{ t('admin_name') }}</label><input class="form-input" name="name"
+      value="{{ product.name if product else '' }}" required></div>
+    <div class="field"><label>Slug</label><input class="form-input" name="slug"
+      value="{{ product.slug if product else '' }}" placeholder="اتركه فارغاً للتوليد تلقائياً"></div>
+    <div class="field"><label>SKU</label><input class="form-input" name="sku" value="{{ product.sku if product else '' }}"></div>
+    <div class="field"><label>{{ t('product_price') }}</label><input class="form-input" type="number" step="0.01" name="price"
+      value="{{ (product.price or 0)|string }}" required></div>
+    <div class="field"><label>{{ t('admin_brand') }}</label><input class="form-input" name="brand" value="{{ product.brand if product and product.brand else '' }}"></div>
+    <div class="field"><label>{{ t('admin_condition') }}</label>
+      <select class="form-input" name="condition">
+        <option value="new"{% if product and product.condition == 'new' %} selected{% endif %}>{{ t('condition_new') }}</option>
+        <option value="used"{% if product and product.condition == 'used' %} selected{% endif %}>{{ t('condition_used') }}</option>
+      </select>
+    </div>
+    <div class="field"><label>{{ t('category') }}</label>
+      <select class="form-input" name="category_id">
+        {% for c in categories %}<option value="{{ c.id }}"{% if product and product.category_id == c.id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field"><label>{{ t('admin_availability') }}</label>
+      <select class="form-input" name="availability_status">
+        {% for s in ['in_stock', 'out_of_stock', 'pre_order', 'sold'] %}
+          <option value="{{ s }}"{% if product and product.availability_status == s %} selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field span2"><label>{{ t('admin_available_note') }}</label>
+      <input class="form-input" name="available_note" value="{{ product.available_note if product and product.available_note else '' }}" placeholder="مثال: عدد المتاح للبيع = 3"></div>
+    <div class="field span2"><label>{{ t('admin_description') }}</label>
+      <textarea class="form-input" rows="5" name="description">{{ (product.description if product else '')|e }}</textarea></div>
+    <div class="field"><label>{{ t('admin_featured') }}</label>
+      <input type="checkbox" name="featured"{% if product and product.featured %} checked{% endif %}>
+    </div>
+  </div>
+  <div class="field"><label>{{ t('product_images') }}</label>
+    <input class="form-input" type="file" name="images" accept="image/*" multiple>
+    {% if images %}<div class="image-grid">{% for img in images %}<img src="/static/{{ img.file_path }}" alt="{{ img.alt_text or '' }}">{% endfor %}</div>{% endif %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ t('admin_save') }}</button>
+    <a class="btn btn-cancel" href="/admin/products">{{ t('admin_cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

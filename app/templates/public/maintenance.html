@@ -1,0 +1,66 @@
+{% extends "public/base.html" %}
+{% block title %}Device Maintenance — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Device maintenance</div>
+      <h2>Device maintenance &amp; repairs</h2>
+      <p>Expert maintenance for your vape device — from routine servicing to repairs.</p>
+    </div>
+
+    <div class="product-card" style="margin-bottom:16px">
+      <div class="product-card__body">
+        <h3 class="product-card__name" style="font-size:22px">What we service</h3>
+        <div class="product-card__meta"><span class="tag">Fast response</span></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3 class="form-card__title">Service a device</h3>
+      <p style="color:var(--fg-dim);font-size:14px">
+        Tell us what you need, or start the request below.
+      </p>
+      <form id="maintenance-form" action="/api/maintenance-requests" method="post">
+        <label>Device type <input name="device_type" placeholder="e.g. Pod device, Box mod" required></label>
+        <label>Brand <input name="brand" placeholder="e.g. Oxva, GeekVape"></label>
+        <label>Model <input name="model" placeholder="e.g. Oxva XBalt"></label>
+        <label>Issue <input name="issue" placeholder="What needs attention?"></label>
+        <label>Contact (WhatsApp) <input name="contact" placeholder="Your number with country code"></label>
+        <button class="btn btn--primary" type="submit">Send Maintenance Request</button>
+        <span id="maintenance-status" style="font-size:14px;color:var(--accent)"></span>
+      </form>
+    </div>
+
+    <div class="product-card" style="margin-top:24px">
+      <div class="product-card__body">
+        <h3 class="product-card__name">Official Google Form</h3>
+        <p style="color:var(--fg-dim);font-size:14px">
+          For structured submissions, we provide an official Google Form. Fill it out and our team will reach you through WhatsApp.
+        </p>
+        <div class="product-card__actions">
+          {% if form_url %}
+            <a class="wa-link wa-btn" href="{{ form_url }}" target="_blank" rel="noopener">
+              Open Google Form
+            </a>
+          {% else %}
+            <a class="wa-link wa-btn" href="{{ wa_url }}" target="_blank" rel="noopener">
+              Send request via WhatsApp
+            </a>
+            <p style="color:var(--muted);font-size:13px;margin-top:8px">
+              The Google Form URL is not set yet. Please configure it in the admin dashboard.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if form_url %}
+      <div class="maintenance-embed">
+        <iframe src="{{ form_url }}" title="Device maintenance request form" allowfullscreen></iframe>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

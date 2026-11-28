@@ -1,0 +1,39 @@
+{% extends "public/base.html" %}
+{% block title %}Contact — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Contact</div>
+      <h2>Contact {{ settings.get('site_title','') }}</h2>
+      <p>Questions about devices, accessories or orders — our team replies on WhatsApp.</p>
+    </div>
+    <div class="branches-grid">
+      {% for b in branches %}
+        <div class="branch-card">
+          <strong>{{ b.name }}</strong>
+          <div style="color:var(--fg-dim);font-size:14px">{{ b.address }}</div>
+          {% if b.phone %}<a href="tel:{{ b.phone }}" style="display:block;margin-top:4px;color:var(--fg-dim);font-size:14px">📞 {{ b.phone }}</a>{% endif %}
+          {% if b.hours %}<div style="margin-top:4px;color:var(--fg-dim);font-size:14px">{{ b.hours }}</div>{% endif %}
+          <div class="branch-card__links" style="margin-top:8px">
+            <a class="wa-link" href="{{ b.wa_url or '#' }}" target="_blank">Message branch</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% if settings.get('whatsapp_number','') %}
+      <div class="product-card" style="margin-top:24px">
+        <div class="product-card__body">
+          <h3 class="product-card__name">General inquiries</h3>
+          <div class="product-card__actions">
+            <a class="wa-link wa-btn" href="https://wa.me/{{ settings.get('whatsapp_number','') }}" target="_blank">
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

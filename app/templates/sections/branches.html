@@ -1,0 +1,26 @@
+<section class="section s-branches" aria-label="{{ t('branches_section') }}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-h2">{{ t('branches_headline') }}</h2>
+      <a class="see-all" href="/branches">{{ t('nav_branches') }}</a>
+    </div>
+    <div class="branches-grid">
+      {% for b in branches %}
+        <article class="branch-card">
+          <h3 class="branch-name">{{ b.name }}</h3>
+          <p class="branch-addr">{{ b.address }}</p>
+          <div class="branch-actions">
+            {% if b.map_link %}<a class="btn btn-ghost" href="{{ b.map_link }}" target="_blank" rel="noopener">{{ t('branch_map') }}</a>{% endif %}
+            <a class="wa-link" href="{{ wa_link(b.whatsapp or main_whatsapp, branch_message(b.name)) }}" target="_blank" rel="noopener">{{ t('branch_whatsapp') }}</a>
+          </div>
+          {% if b.hours %}<p class="branch-hours"><span>{{ t('branch_hours') }}:</span> {{ b.hours }}</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <div class="contact-cta">
+      <a class="wa-link-box" href="{{ wa_link(main_whatsapp, t('whatsapp_contact')) }}" target="_blank" rel="noopener">
+        <span class="cta-title">{{ t('contact_whatsapp_btn') }}</span>
+      </a>
+    </div>
+  </div>
+</section>

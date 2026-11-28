@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('admin_dashboard') }} – {{ t('site_tagline') }}</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <h1>{{ t('admin_dashboard') }}</h1>
+    {% include 'flash.html' %}
+    <form method="post" action="/admin/login" class="card" style="margin-top:20px">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label>{{ t('username') }}</label><input class="form-input" name="username" required></div>
+      <div class="field"><label>{{ t('password') }}</label><input class="form-input" type="password" name="password" required></div>
+      <div class="form-actions"><button class="btn btn-primary btn-full" type="submit">{{ t('admin_login_btn') }}</button></div>
+    </form>
+    <p style="text-align:center;color:#6b7280;margin-top:16px;font-size:12px"></p>
+  </div>
+</body>
+</html>

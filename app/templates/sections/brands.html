@@ -1,0 +1,18 @@
+<section class="section s-brands" aria-label="ماركات الفيب">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-h2">الماركات العالمية المعتمدة</h2>
+      <a class="see-all" href="/products">{{ t('cta_browse') }}</a>
+    </div>
+    <div class="brands-grid">
+      {% for b in ['Oxva', 'Uwell', 'Voopoo', 'Vaporesso', 'Geekvape', 'SMOK'] %}
+        <span class="brand-chip" title="{{ b }}">
+          <img class="brand-logo" src="/static/assets/brands/{{ b|lower }}.svg" alt="{{ b }}" width="120" height="48"
+               loading="lazy" decoding="async"
+               onerror="this.style.display='none';this.parentNode.classList.add('brand-chip-text')">
+          <span class="brand-chip-name">{{ b }}</span>
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</section>

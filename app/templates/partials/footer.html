@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+      <div class="footer__col">
+        <div class="footer__title">{{ settings.get('site_title','') }}</div>
+        {% if settings.get('site_tagline','') %}
+          <div class="footer__list">{{ settings.get('site_tagline','') }}</div>
+        {% endif %}
+      </div>
+      <div class="footer__col">
+        <div class="footer__title">Explore</div>
+        <ul class="footer__list">
+          <li><a href="/products">Products</a></li>
+          <li><a href="/accessories">Accessories</a></li>
+          <li><a href="/coils">Coils</a></li>
+          <li><a href="/used-pods">Used Devices &amp; Pods</a></li>
+          <li><a href="/maintenance">Device Maintenance</a></li>
+          <li><a href="/custom-orders">Custom Orders</a></li>
+          <li><a href="/branches">Branches</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__title">Contact &amp; Info</div>
+        <ul class="footer__list">
+          {% if settings.get('whatsapp_number','') %}
+            <li><a class="wa-link" href="https://wa.me/{{ settings.get('whatsapp_number','') }}" target="_blank">WhatsApp: {{ settings.get('whatsapp_number','') }}</a></li>
+          {% endif %}
+          {% if settings.get('footer_instagram','') %}<li><a href="{{ settings.get('footer_instagram','') }}" target="_blank">Instagram</a></li>{% endif %}
+          {% if settings.get('footer_snapchat','') %}<li><a href="{{ settings.get('footer_snapchat','') }}" target="_blank">Snapchat</a></li>{% endif %}
+          {% if settings.get('footer_facebook','') %}<li><a href="{{ settings.get('footer_facebook','') }}" target="_blank">Facebook</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__copy">
+      © {{ settings.get('site_title','') }} — All rights reserved.
+    </div>
+  </div>
+</footer>

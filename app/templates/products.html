@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block title %}{{ t('products_headline') }} – {{ t('site_tagline') }}{% endblock %}
+{% block description %}{{ t('products_subtitle') }}{% endblock %}
+
+{% block content %}
+<section class="section s-products">
+  <div class="wrap">
+    <div class="section-head"><h1 class="section-h2">{{ t('products_headline') }}</h1></div>
+    <form class="products-toolbar" method="get" action="/products" role="search">
+      <input class="search-input" type="search" name="search" value="{{ search }}"
+             placeholder="{{ t('search_placeholder') }}" aria-label="{{ t('search_placeholder') }}">
+      <select class="filter-select" name="cat" aria-label="{{ t('filter_by_category') }}" onchange="this.form.submit()">
+        <option value="">{{ t('filter_all') }}</option>
+        {% for c in categories %}<option value="{{ c.slug }}"{% if cat_slug == c.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select>
+      <select class="filter-select" name="sort" aria-label="{{ t('filter_sort') }}" onchange="this.form.submit()">
+        <option value="">{{ t('sort_newest') }}</option>
+        <option value="price_asc"{% if sort=='price_asc' %} selected{% endif %}>{{ t('sort_price_asc') }}</option>
+        <option value="price_desc"{% if sort=='price_desc' %} selected{% endif %}>{{ t('sort_price_desc') }}</option>
+        <option value="featured"{% if sort=='featured' %} selected{% endif %}>{{ t('sort_featured') }}</option>
+      </select>
+      <button class="search-btn" type="submit">{{ t('find') }}</button>
+    </form>
+    {% if products %}
+      <div class="grid">{% for p in products %}{{ m.product_card(p) }}{% endfor %}</div>
+    {% else %}
+      <p class="empty-note">{{ t('no_products') }}{% if search %} ({{ t('search_hint') }}{{ search }}){% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

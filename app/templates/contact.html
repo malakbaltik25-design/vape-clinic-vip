@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('contact_headline') }} – {{ t('site_tagline') }}{% endblock %}
+
+{% block content %}
+<section class="section s-contact-page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{{ t('contact_headline') }}</h1>
+      <p class="hero-sub">{{ t('contact_headline_main') }}</p>
+      <a class="wa-link-box" href="{{ wa_link(main_whatsapp, t('whatsapp_contact')) }}" target="_blank" rel="noopener">
+        <span class="cta-title">{{ t('contact_whatsapp_btn') }}</span>
+      </a>
+    </div>
+    <div class="branches-grid">
+      {% for b in branches %}
+        <article class="branch-card">
+          <h3 class="branch-name">{{ b.name }}</h3>
+          <p class="branch-addr">{{ b.address }}</p>
+          <div class="branch-actions">
+            {% if b.map_link %}<a class="btn btn-ghost" href="{{ b.map_link }}" target="_blank" rel="noopener">{{ t('branch_map') }}</a>{% endif %}
+            <a class="wa-link" href="{{ wa_link(b.whatsapp or main_whatsapp, branch_message(b.name)) }}" target="_blank" rel="noopener">{{ t('branch_whatsapp') }}</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

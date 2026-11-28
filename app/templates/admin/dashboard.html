@@ -1,0 +1,50 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_dashboard') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header">
+  <h1>{{ t('admin_dashboard') }}</h1>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="num">{{ stats.products }}</div><div class="label">{{ t('dashboard_products') }}</div></div>
+  <div class="stat-card"><div class="num">{{ stats.categories }}</div><div class="label">{{ t('admin_categories') }}</div></div>
+  <div class="stat-card"><div class="num">{{ stats.branches }}</div><div class="label">{{ t('admin_branches') }}</div></div>
+  <div class="stat-card"><div class="num">{{ stats.orders }}</div><div class="label">{{ t('dashboard_orders') }}</div></div>
+</div>
+
+<div class="card">
+  <div class="section-title">{{ t('dashboard_recent_products') }}</div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>{{ t('admin_name') }}</th><th>{{ t('product_price') }}</th><th>{{ t('status') }}</th></tr></thead>
+      <tbody>
+        {% for p in recent_products %}
+          <tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.price_str }}</td><td><span class="badge-sm">{{ p.availability_status }}</span></td></tr>
+        {% else %}
+          <tr><td colspan="4" class="empty">{{ t('dashboard_empty') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-title">{{ t('dashboard_recent_orders') }}</div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>{{ t('admin_name') }}</th><th>{{ t('status') }}</th><th>{{ t('date') }}</th></tr></thead>
+      <tbody>
+        {% for o in recent_orders %}
+          <tr>
+            <td>{{ o.id }}</td><td>{{ o.product_name }}</td>
+            <td><span class="badge-sm">{{ o.status }}</span></td>
+            <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') if o.created_at else '' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="empty">{{ t('dashboard_empty') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

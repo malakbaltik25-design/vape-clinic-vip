@@ -1,0 +1,15 @@
+<section class="section s-maintenance" aria-label="{{ t('maintenance_headline') }}">
+  <div class="wrap">
+    <div class="maintenance-grid">
+      <div class="maintenance-info">
+        <h2 class="section-h2">{{ t('maintenance_headline') }}</h2>
+        <p class="maint-desc">{{ t('maintenance_intro') }}</p>
+        <a class="btn btn-primary" href="/maintenance">{{ t('nav_maintenance') }}</a>
+      </div>
+      <a class="maintenance-cta wa-link-box" href="{{ wa_link(main_whatsapp, maintenance_message()) }}" target="_blank" rel="noopener">
+        <span class="cta-title">{{ t('maintenance_cta') }}</span>
+        <span class="cta-sub">{{ t('whatsapp_contact') }}</span>
+      </a>
+    </div>
+  </div>
+</section>

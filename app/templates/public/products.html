@@ -1,0 +1,45 @@
+{% extends "public/base.html" %}
+{% block title %}Products — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Device catalog</div>
+      <h2>Products &amp; devices</h2>
+      <p>New and pre-owned vape devices, accessories and coils. Ask about any product via WhatsApp.</p>
+    </div>
+
+    <div class="product-card" style="border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <form action="/products" method="get" class="product-card" style="border:none;padding:0;background:transparent;margin-bottom:0;display:flex;gap:8px;flex-wrap:wrap">
+        <input type="search" name="search" placeholder="Search products..." aria-label="Search"
+               value="{{ search }}" style="background:var(--bg);border:1px solid var(--border);color:var(--fg);border-radius:10px;padding:9px 12px;min-width:180px">
+        <select name="category" aria-label="Category filter">
+          <option value="">All categories</option>
+          {% for c in categories %}
+            <option value="{{ c.slug }}" {% if current_category == c.slug %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+        <select name="sort" aria-label="Sort">
+          {% for s in [("", "Newest"), ("featured", "Featured"), ("price_asc", "Price: low to high"), ("price_desc", "Price: high to low")] %}
+            <option value="{{ s[0] }}" {% if current_sort == s[0] %}selected{% endif %}>{{ s[1] }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn--sm" type="submit">Filter</button>
+      </form>
+    </div>
+
+    {% if products %}
+      <div class="product-grid">
+        {% for p in products %}
+          {% include "partials/product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No products matched this filter.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

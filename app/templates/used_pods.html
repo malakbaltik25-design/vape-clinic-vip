@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('used_pods_headline') }} – {{ t('site_tagline') }}{% endblock %}
+
+{% block content %}
+<section class="section s-used-pods-page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{{ t('used_pods_headline') }}</h1>
+      <p class="hero-sub">{{ t('used_pods_intro') }}</p>
+    </div>
+    <div class="two-col">
+      <div class="prose">
+        <h2>{{ t('used_pods_process') }}</h2>
+        <ol class="steps">{% for item in t('used_pods_process_items') %}<li>{{ item }}</li>{% endfor %}</ol>
+      </div>
+      <div class="side-card">
+        <h3>{{ t('used_pods_cta') }}</h3>
+        <a class="wa-link-box" href="{{ wa_link(main_whatsapp, used_pods_message()) }}" target="_blank" rel="noopener">
+          <span class="cta-title">{{ t('whatsapp_contact') }}</span>
+        </a>
+        {% if form_url %}<a class="btn btn-ghost" href="{{ form_url }}" target="_blank" rel="noopener">{{ t('used_pods_form_link') }}</a>{% endif %}
+      </div>
+    </div>
+
+    <form class="custom-form" method="post" action="/used-pods">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <div class="form-field span-2"><label for="device">{{ t('custom_field_product_name') }}</label>
+          <input id="device" name="device" class="form-input" type="text" required placeholder="{{ t('custom_field_product_name') }}"></div>
+        <div class="form-field span-2"><label for="description">{{ t('custom_field_description') }}</label>
+          <textarea id="description" name="description" class="form-input form-textarea" rows="3" placeholder="{{ t('custom_field_description') }}"></textarea></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary wa-btn-big" type="submit">{{ t('custom_submit') }}</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

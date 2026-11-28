@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('branches_headline') }} – {{ t('site_tagline') }}{% endblock %}
+
+{% block content %}
+<section class="section s-branches-page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{{ t('branches_headline') }}</h1>
+      <p class="hero-sub">{{ t('branches_intro') }}</p>
+    </div>
+    <div class="branches-grid">
+      {% for b in branches %}
+        <article class="branch-card">
+          <h3 class="branch-name">{{ b.name }}</h3>
+          <p class="branch-addr">{{ b.address }}</p>
+          <div class="branch-actions">
+            {% if b.map_link %}<a class="btn btn-ghost" href="{{ b.map_link }}" target="_blank" rel="noopener">{{ t('branch_map') }}</a>{% endif %}
+            <a class="wa-link" href="{{ wa_link(b.whatsapp or main_whatsapp, branch_message(b.name)) }}" target="_blank" rel="noopener">{{ t('branch_whatsapp') }}</a>
+          </div>
+          {% if b.hours %}<p class="branch-hours"><span>{{ t('branch_hours') }}:</span> {{ b.hours }}</p>{% endif %}
+          {% if b.services %}<div class="branch-services"><span>{{ t('branch_services') }}:</span><ul>{% for s in b.services_list() %}<li>{{ s }}</li>{% endfor %}</ul></div>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

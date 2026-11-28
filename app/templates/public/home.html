@@ -1,0 +1,218 @@
+{% extends "public/base.html" %}
+{% block title %}{{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="site-container">
+    <div class="section__eyebrow">Premium lifestyle devices</div>
+    <h1 class="hero__title">{{ settings.get('site_title','') }}</h1>
+    <p class="hero__sub">{{ settings.get('site_tagline','') or 'Premium torches, Boxes, vaporizers and accessories. All inquiries through WhatsApp.' }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/products">Browse Products</a>
+      <a class="btn btn--primary" href="/maintenance">Device Maintenance</a>
+      <a class="btn" href="/branches">Our Branches</a>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">What we offer</div>
+      <h2>Shop by category</h2>
+      <p>New devices, pre-owned devices, accessories and coils — browse the catalog and find what you need.</p>
+    </div>
+    <div class="product-grid">
+      {% for c in categories %}
+        <a class="product-card" href="/products?category={{ c.slug }}">
+          <div class="product-card__body">
+            <span class="badge">{{ c.name }}</span>
+            <h3 class="product-card__name">{{ c.name }}</h3>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured new devices -->
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Featured new devices</div>
+      <h2>Latest devices</h2>
+      <p>New arrivals from the store catalog. Check availability, ask about any product through WhatsApp.</p>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}
+        {% if p.category_slug == 'new-devices' or not p.category_slug %}
+          {% include "partials/product_card.html" %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured used devices -->
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Used devices &amp; pods</div>
+      <h2>Well-kept used devices</h2>
+      <p>Test-picked used devices, tested for function. Everything subject to store inspection.</p>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}
+        {% if p.condition == 'Used' %}
+          {% include "partials/product_card.html" %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Accessories & coils -->
+<section class="section" style="background: var(--bg-2);">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Accessories &amp; coils</div>
+      <h2>Accessories and coils</h2>
+      <p>Batteries, chargers, cases, cotton and wires — browse the full catalog.</p>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}
+        {% if p.category_slug == 'accessories' or p.category_slug == 'coils' %}
+          {% include "partials/product_card.html" %}
+        {% endif %}
+      {% endfor %}
+      <div class="product-card">
+        <a class="wa-link wa-btn" style="height:100%;padding:40px;justify-content:center;display:flex;align-items:center"
+           href="/products?category=accessories" rel="noopener">
+          Browse all accessories
+        </a>
+      </div>
+      <div class="product-card">
+        <a class="wa-link wa-btn" style="height:100%;padding:40px;justify-content:center;display:flex;align-items:center"
+           href="/products?category=coils" rel="noopener">
+          Browse all coils
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Device maintenance -->
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Device maintenance</div>
+      <h2>Device maintenance &amp; repairs</h2>
+      <p>We maintain, repair and service your device. Available at our branches.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-card__body">
+        <span class="badge">Service</span>
+        <h3 class="product-card__name" style="font-size:22px">Bring your device in for maintenance</h3>
+        <div class="product-card__meta"><span class="tag">Fast, reliable service</span></div>
+        <div class="product-card__actions">
+          <a class="wa-link wa-btn" href="/maintenance" rel="noopener">Request a maintenance</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Custom orders -->
+<section class="section" style="background: var(--bg-2);">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Custom orders</div>
+      <h2>Need a custom device?</h2>
+      <p>Tell us what you want — we prepare a request for you via WhatsApp.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-card__body">
+        <span class="badge">Custom</span>
+        <h3 class="product-card__name">Custom device request</h3>
+        <div class="product-card__actions">
+          <a class="wa-link wa-btn" href="/custom-orders" rel="noopener">Ask for a custom product</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Used pods -->
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Used pods</div>
+      <h2>Buy &amp; trade pre-owned devices</h2>
+      <p>Looking to sell or trade your used device? Submit it for evaluation.</p>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}
+        {% if p.category_slug == 'used-devices' %}
+          {% include "partials/product_card.html" %}
+        {% endif %}
+      {% endfor %}
+      <div class="product-card">
+        <a class="wa-link wa-btn" style="height:100%;padding:40px;justify-content:center;display:flex;align-items:center"
+           href="/used-pods" rel="noopener">
+          More used devices
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Branches -->
+<section class="section" style="background: var(--bg-2);">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Store locations</div>
+      <h2>Find your branch</h2>
+      <p>{% if branches %}{{ branches|length }} branch{% if branches|length != 1 %}es{% endif %} near you.{% else %}Branches coming soon — WhatsApp is always available.{% endif %}</p>
+    </div>
+    <div class="branches-grid">
+      {% for b in branches %}
+        <div class="branch-card">
+          <div class="branch-card__head">
+            <strong>{{ b.name }}</strong>
+            <span style="font-weight:600;color:var(--fg-dim)">{{ b.address }}</span>
+          </div>
+          {% if b.hours %}<div style="color:var(--fg-dim);font-size:14px">{{ b.hours }}</div>{% endif %}
+          <div class="branch-card__links">
+            {% if b.phone %}<a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% endif %}
+            {% if b.whatsapp or settings.get('whatsapp_number','') %}
+              <a class="wa-link" href="{{ b.wa_url or '#' }}" target="_blank">Message us</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Contact</div>
+      <h2>Get in touch with {{ settings.get('site_title','') }}</h2>
+      <p>Questions about products or services? Message us on WhatsApp.</p>
+    </div>
+    {% if settings.get('whatsapp_number','') %}
+      <a class="wa-btn" href="https://wa.me/{{ settings.get('whatsapp_number','') }}" target="_blank">
+        Chat on WhatsApp
+      </a>
+    {% else %}
+      <p>Please configure your WhatsApp number in the admin dashboard.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

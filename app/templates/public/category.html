@@ -1,0 +1,26 @@
+{% extends "public/base.html" %}
+{% block title %}{{ title }} — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Browse {{ title }}</div>
+      <h2>{{ title }}</h2>
+      <p>Available products in this category.</p>
+    </div>
+    {% if products %}
+      <div class="product-grid">
+        {% for p in products %}
+          {% include "partials/product_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>This category is currently empty.</p></div>
+    {% endif %}
+    <div style="margin-top:32px">
+      <a class="btn" href="/products?category={{ category.slug if category else '' }}">View all products</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

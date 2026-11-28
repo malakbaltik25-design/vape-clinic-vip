@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('custom_headline') }} – {{ t('site_tagline') }}{% endblock %}
+{% block description %}{{ t('custom_intro') }}{% endblock %}
+
+{% block content %}
+<section class="section s-custom-page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{{ t('custom_headline') }}</h1>
+      <p class="hero-sub">{{ t('custom_intro') }}</p>
+    </div>
+    <form class="custom-form" method="post" action="/custom-orders" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <div class="form-field"><label for="product_name">{{ t('custom_field_product_name') }}</label>
+          <input id="product_name" name="product_name" class="form-input" type="text" required placeholder="{{ t('custom_field_product_name') }}"></div>
+        <div class="form-field"><label for="category">{{ t('custom_field_category') }}</label>
+          <input id="category" name="category" class="form-input" type="text" placeholder="{{ t('custom_field_category') }}"></div>
+        <div class="form-field"><label for="brand">{{ t('custom_field_brand') }}</label>
+          <input id="brand" name="brand" class="form-input" type="text" placeholder="{{ t('custom_field_brand') }}"></div>
+        <div class="form-field span-2"><label for="description">{{ t('custom_field_description') }}</label>
+          <textarea id="description" name="description" class="form-input form-textarea" rows="4" placeholder="{{ t('custom_field_description') }}" required></textarea></div>
+        <div class="form-field span-2"><label for="image">{{ t('custom_field_image') }}</label>
+          <input id="image" name="image" class="form-input" type="file" accept="image/*"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary wa-btn-big" type="submit">{{ t('custom_submit') }}</button></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

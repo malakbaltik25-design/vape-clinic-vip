@@ -1,0 +1,19 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_settings') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header"><h1>{{ t('admin_settings') }}</h1></div>
+<div class="card">
+  <form method="post" action="/admin/settings">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      {% for key in keys %}
+        <div class="field span2">
+          <label>{{ key }}</label>
+          <input class="form-input" name="{{ key }}" value="{{ settings[key] or '' }}">
+        </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{{ t('admin_save') }}</button></div>
+  </form>
+</div>
+{% endblock %}

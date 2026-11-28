@@ -1,0 +1,48 @@
+{% extends "public/base.html" %}
+{% block title %}Branches — {{ settings.get('site_title','') }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="site-container">
+    <div class="section__head">
+      <div class="section__eyebrow">Branches &amp; locations</div>
+      <h2>Find your branch</h2>
+      <p>All branches are reachable via WhatsApp, and staff will pick up device maintenance requests.</p>
+    </div>
+    {% if branches %}
+      <div class="branches-grid">
+        {% for b in branches %}
+          <div class="branch-card">
+            <div class="branch-card__head">
+              <strong>{{ b.name }}</strong>
+              {% if b.image %}<img src="{{ b.image }}" alt="{{ b.name }}" style="width:60px;height:60px;object-fit:cover;border-radius:10px">{% endif %}
+            </div>
+            <div style="color:var(--fg-dim);font-size:14px">{{ b.address }}</div>
+            {% if b.maps_url %}
+              <a class="map-link" href="{{ b.maps_url }}" target="_blank" rel="noopener">Open on Google Maps</a>
+            {% endif %}
+            {% if b.phone %}
+              <a href="tel:{{ b.phone }}" style="display:block;margin-top:4px;color:var(--fg-dim);font-size:14px">📞 {{ b.phone }}</a>
+            {% endif %}
+            {% if b.hours %}
+              <div style="margin-top:4px;color:var(--fg-dim);font-size:14px">{{ b.hours }}</div>
+            {% endif %}
+            {% if b.services %}
+              <div class="product-card__meta" style="margin-top:8px">
+                {% for s in b.services %}<span class="tag">{{ s }}</span>{% endfor %}
+              </div>
+            {% endif %}
+            <div class="branch-card__links" style="margin-top:8px">
+              {% if b.whatsapp or settings.get('whatsapp_number','') %}
+                <a class="wa-link" href="{{ b.wa_url or '#' }}" target="_blank">Message branch</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>We haven't added branches yet. Please message us on WhatsApp.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

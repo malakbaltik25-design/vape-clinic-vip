@@ -1,0 +1,14 @@
+{% import 'macros.html' as m %}
+<section class="section s-accessories" aria-label="{{ t('accessories_section') }}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-h2">{{ t('accessories_section') }}</h2>
+      <a class="see-all" href="/products">{{ t('cta_browse') }}</a>
+    </div>
+    {% if accessories %}
+      <div class="grid">{% for p in accessories %}{{ m.product_card(p) }}{% endfor %}</div>
+    {% else %}
+      <p class="empty-note">{{ t('no_products') }}</p>
+    {% endif %}
+  </div>
+</section>

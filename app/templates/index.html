@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+
+{% block title %}{{ t('hero_headline') }}{% endblock %}
+{% block description %}{{ t('home_intro') }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 class="hero-h1">{{ t('hero_headline') }}</h1>
+      <p class="hero-sub">{{ t('hero_subtitle') }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/products">{{ t('cta_browse') }}</a>
+        <a class="btn btn-ghost" href="{{ wa_link(main_whatsapp, t('whatsapp_contact')) }}" target="_blank" rel="noopener">{{ t('cta_whatsapp') }}</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-img" src="/static/assets/logo.jpg" alt="{{ site_name }}" width="280" height="280"
+           loading="eager" decoding="async" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<section class="section s-services" aria-label="{{ t('home_services') }}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-h2">{{ t('home_services') }}</h2>
+      <a class="see-all" href="/products">{{ t('cta_browse') }}</a>
+    </div>
+    <div class="services-grid">
+      <a class="service-card" href="/maintenance">
+        <span class="service-icon">🔧</span><h3>{{ t('service_maintenance') }}</h3>
+      </a>
+      <a class="service-card" href="/products/new">
+        <span class="service-icon">📱</span><h3>{{ t('service_new_devices') }}</h3>
+      </a>
+      <a class="service-card" href="/products/used">
+        <span class="service-icon">♻️</span><h3>{{ t('service_used_devices') }}</h3>
+      </a>
+      <a class="service-card" href="/products">
+        <span class="service-icon">📦</span><h3>{{ t('service_accessories') }}</h3>
+      </a>
+      <a class="service-card" href="/custom-orders">
+        <span class="service-icon">✍️</span><h3>{{ t('service_custom') }}</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include 'sections/featured_devices.html' %}
+{% include 'sections/accessories.html' %}
+{% include 'sections/maintenance.html' %}
+{% include 'sections/custom_orders.html' %}
+{% include 'sections/used_pods.html' %}
+{% include 'sections/branches.html' %}
+{% include 'sections/brands.html' %}
+{% endblock %}

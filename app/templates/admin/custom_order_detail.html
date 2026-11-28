@@ -1,0 +1,20 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('admin_custom_orders') }} – {{ t('site_tagline') }}{% endblock %}
+{% block content %}
+<div class="main-header"><h1>{{ t('admin_custom_orders') }} #{{ order.id }}</h1></div>
+<div class="card">
+  <p class="form-text">{{ t('admin_name') }}: <strong>{{ order.product_name }}</strong></p>
+  {% if order.brand %}<p class="form-text">{{ t('admin_brand') }}: {{ order.brand }}</p>{% endif %}
+  {% if order.category %}<p class="form-text">{{ t('category') }}: {{ order.category }}</p>{% endif %}
+  {% if order.image_url %}<div class="image-grid"><img src="{{ order.image_url }}"></div>{% endif %}
+  {% if order.description %}<p>{{ order.description }}</p>{% endif %}
+  {% if order.whatsapp_message %}<pre style="white-space:pre-wrap;background:#f4f5f7;padding:14px;border-radius:8px">{{ order.whatsapp_message }}</pre>{% endif %}
+  <form method="post" action="/admin/custom-orders/{{ order.id }}/status" style="margin-top:14px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field" style="width:240px"><select class="form-input" name="status">
+      {% for s in ['new', 'read', 'resolved'] %}<option value="{{ s }}"{% if order.status == s %} selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select></label>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{{ t('admin_save') }}</button></div>
+  </form>
+</div>
+{% endblock %}

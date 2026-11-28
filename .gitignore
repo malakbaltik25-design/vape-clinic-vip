@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Data & secrets (do NOT commit)
+data/
+*.db
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.git-credentials
+instance/
+
+# Uploaded media (generated at runtime)
+app/static/uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

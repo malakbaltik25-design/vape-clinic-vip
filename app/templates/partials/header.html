@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">
+      <img src="/images/store-brand.jpg" alt="{{ settings.get('site_title','') }} logo">
+      {{ settings.get('site_title','') }}
+    </a>
+    <nav>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/maintenance">Device Maintenance</a>
+        <a href="/custom-orders">Custom Orders</a>
+        <a href="/used-pods">Used Devices &amp; Pods</a>
+        <a href="/branches">Branches</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="wa-btn" href="https://wa.me/{{ settings.get('whatsapp_number','') }}"
+         target="_blank" rel="noopener" aria-label="Chat with {{ settings.get('site_title','') }} on WhatsApp">
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</header>
