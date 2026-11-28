@@ -26,6 +26,7 @@ services:
         sync: false                  # set + change in dashboard
       - key: VAVE_DATABASE_URL
         sync: false                  # e.g. sqlite:////var/data/vape_store.db (+disk) or postgresql://...
+    envSpecificDetails: {}
       - key: site_url_set_note
         value: "set site_url in /admin/settings to your onrender.com domain"
     # Persistent disk (Render paid plan) so SQLite + uploads survive restarts:
