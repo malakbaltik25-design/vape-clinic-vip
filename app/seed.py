@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from werkzeug.security import generate_password_hash
 
+from app.config import Config
 from app.extensions import db
 from app.models import AdminUser, Branch, Category, SiteSettings
 from app.utils import slugify
@@ -49,8 +50,8 @@ def seed_if_empty():
     if not AdminUser.query.first():
         db.session.add(
             AdminUser(
-                username="elyaddak",
-                password_hash=generate_password_hash("elyaddak333", method="pbkdf2:sha256"),
+                username=Config.ADMIN_USERNAME,
+                password_hash=generate_password_hash(Config.ADMIN_PASSWORD, method="pbkdf2:sha256"),
             )
         )
     if not Branch.query.first():

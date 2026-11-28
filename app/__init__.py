@@ -13,6 +13,14 @@ def create_app():
     app.config.from_object("app.config.Config")
     from app.utils import detect_lang
 
+    # Never run without a secret key. If VAVE_SECRET_KEY isn't set, use a
+    # random ephemeral key (safe for local dev; sessions reset on restart).
+    if not app.config.get("SECRET_KEY"):
+        import secrets
+
+        app.config["SECRET_KEY"] = secrets.token_hex(32)
+        app.logger.warning("VAVE_SECRET_KEY not set; using ephemeral random key. Set it in production!")
+
     from app.extensions import csrf, db, login_manager
 
     # Import models so SQLAlchemy registers the tables on the db object.

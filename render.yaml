@@ -1,0 +1,35 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Commit this file; in Render: New → Blueprint → connect repo.
+# Secrets (sync:false) are set in the Render dashboard, NOT committed.
+services:
+  - type: web
+    name: vape-clinic-vip
+    runtime: python
+    branch: main
+    plan: free                       # use a paid plan for persistent disk
+    region: frankfurt
+    rootDir: ""
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --listen=0.0.0.0:$PORT run:app
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: VAVE_SECRET_KEY
+        sync: false                  # set secure key in dashboard
+      - key: VAVE_SESSION_COOKIE_SECURE
+        value: "1"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: ADMIN_USERNAME
+        value: elyaddak
+      - key: ADMIN_PASSWORD
+        sync: false                  # set + change in dashboard
+      - key: VAVE_DATABASE_URL
+        sync: false                  # e.g. sqlite:////var/data/vape_store.db (+disk) or postgresql://...
+      - key: site_url_set_note
+        value: "set site_url in /admin/settings to your onrender.com domain"
+    # Persistent disk (Render paid plan) so SQLite + uploads survive restarts:
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
